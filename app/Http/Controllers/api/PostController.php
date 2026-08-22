@@ -5,19 +5,18 @@ namespace App\Http\Controllers\api;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Http\Requests\PostRequest;
+use App\Traits\ApiResponseTrait;
 
 class PostController extends Controller
 {
+    use ApiResponseTrait;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $posts = Post::all();
-        return response()->json([
-            'posts' => $posts,
-            'message' => 'Posts retrieved successfully',
-        ]);
+        return $this->success($posts, 'Posts retrieved successfully');
     }
 
     public function store(PostRequest $request)
@@ -25,11 +24,7 @@ class PostController extends Controller
         $validated = $request->validated();
 
         $post = Post::create($validated);
-
-        return response()->json([
-            'post' => $post,
-            'message' => 'Post created successfully',
-        ], 201);
+        return $this->success($post, 'Posts retrieved successfully');
     }
 
     /**
@@ -40,11 +35,7 @@ class PostController extends Controller
         $validated = $request->validated();
 
         $post->update($validated);
-
-        return response()->json([
-            'post' => $post,
-            'message' => 'Post updated successfully',
-        ]);
+        return $this->success($post, 'post updated successfully');
     }
 
     /**
@@ -53,9 +44,6 @@ class PostController extends Controller
     public function destroy(Post $post)
     {
         $post->delete();
-
-        return response()->json([
-            'message' => 'Post deleted successfully',
-        ]);
+        return $this->success($posts, 'Posts deleted successfully');
     }
 }
